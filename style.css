@@ -274,10 +274,10 @@ canvas {
 }
 
 .env-to {
-  font-family: "Dancing Script", "Segoe Script", "Brush Script MT", cursive;
+  font-family: "Moontime", "Dancing Script", "Segoe Script", cursive;
   font-style: normal;
-  font-size: 1.18rem;
-  font-weight: 600;
+  font-size: 1.4rem;
+  font-weight: 400;
   color: #5c192e;
   line-height: 1.15;
   max-width: 100%;
@@ -370,26 +370,25 @@ canvas {
 }
 
 #gift-card .card-body {
-  font-family: "Dancing Script", "Segoe Script", "Brush Script MT", cursive;
+  font-family: "Moontime", "Dancing Script", "Segoe Script", cursive;
   font-style: normal;
-  font-size: 1.18rem;
-  font-weight: 500;
-  line-height: 1.48;
+  font-size: 1.42rem;
+  font-weight: 400;
+  line-height: 1.42;
   color: #3f1d27;
   text-align: center;
   margin: 0 0 10px;
 }
 
 #gift-card .card-footer {
-  font-family: "Dancing Script", "Segoe Script", "Brush Script MT", cursive;
+  font-family: "Moontime", "Dancing Script", "Segoe Script", cursive;
   font-style: normal;
-  font-size: 1.32rem;
-  font-weight: 600;
+  font-size: 1.6rem;
+  font-weight: 400;
   color: #881337;
   text-align: right;
   margin: 0;
 }
-
 /* Compact Bottom Controls */
 #controls {
   position: fixed;
