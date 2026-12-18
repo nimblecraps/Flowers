@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Roses &amp; Pink Lilies For You</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+</head>
+<body>
+  <div id="top-actions">
+    <button id="customize-btn" class="pill-btn">✨ Customize Gift</button>
+    <button id="toggle-ui" class="icon-btn" title="Toggle Interface">👁</button>
+  </div>
+
+  <!-- Opening Bud Prompt -->
+  <div id="intro-overlay">
+    <p class="subtitle">A bouquet that never fades</p>
+    <button id="bloom-trigger">Tap to Bloom</button>
+  </div>
+
+<!-- Revealed Gift Message Card (Envelope Style) -->
+  <div id="gift-card" class="hidden">
+    <div class="envelope">
+      <div class="env-back"></div>
+
+      <div class="env-letter">
+        <button type="button" id="env-close" class="env-close" title="Close letter" aria-label="Close letter">✕</button>
+        <div class="card-header" id="card-to">For You</div>
+        <p class="card-body" id="card-msg">
+          A small digital bloom to remind you how rare, wonderful, and appreciated you are—today and always.
+        </p>
+        <div class="card-footer" id="card-from">— Shane</div>
+      </div>
+
+      <div class="env-pocket-left"></div>
+      <div class="env-pocket-right"></div>
+      <div class="env-pocket-bottom"></div>
+
+      <div class="env-front-label">
+        <span class="env-to" id="env-to">For You</span>
+        <span class="env-hint">tap to open</span>
+      </div>
+
+      <div class="env-flap-wrap">
+        <div class="env-flap"></div>
+      </div>
+
+      <div class="env-seal" aria-hidden="true">❤</div>
+    </div>
+  </div>
+
+  <!-- Bottom Interactive Controls -->
+  <div id="controls" class="hidden">
+    <div class="control-group">
+      <label for="theme-select">Bouquet Style</label>
+      <select id="theme-select">
+        <option value="crimsonStargazer">Crimson Roses &amp; Pink Lilies</option>
+        <option value="blushPink">Blush Roses &amp; Soft Lilies</option>
+        <option value="rubyOrchid">Ruby Roses &amp; Magenta Lilies</option>
+        <option value="champagneRose">Champagne Roses &amp; Pink Lilies</option>
+        <option value="midnightVelvet">Burgundy Roses &amp; Glow Lilies</option>
+      </select>
+    </div>
+
+    <button id="replay-btn" class="action-btn">Replay Bloom</button>
+  </div>
+
+  <!-- Customize & Share Gift Modal -->
+  <div id="gift-modal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <div class="modal-top">
+        <h2>Personalize Your Bouquet</h2>
+        <button id="close-modal" class="close-btn">✕</button>
+      </div>
+
+      <label class="field-label" for="input-to">Recipient's Name</label>
+      <input id="input-to" type="text" placeholder="e.g., For Maria" maxlength="40" />
+
+      <label class="field-label" for="input-msg">Your Message</label>
+      <textarea id="input-msg" rows="3" maxlength="220" placeholder="Write a personal note..."></textarea>
+
+      <label class="field-label" for="input-from">From</label>
+      <input id="input-from" type="text" placeholder="e.g., — Shane" maxlength="40" />
+
+      <label class="field-label" for="input-theme">Bouquet Palette</label>
+      <select id="input-theme">
+        <option value="crimsonStargazer">Crimson Roses &amp; Pink Lilies</option>
+        <option value="blushPink">Blush Roses &amp; Soft Lilies</option>
+        <option value="rubyOrchid">Ruby Roses &amp; Magenta Lilies</option>
+        <option value="champagneRose">Champagne Roses &amp; Pink Lilies</option>
+        <option value="midnightVelvet">Burgundy Roses &amp; Glow Lilies</option>
+      </select>
+
+      <div class="modal-actions">
+        <button id="apply-gift" class="action-btn primary">Apply &amp; Replay</button>
+        <button id="copy-link" class="action-btn">Copy Shareable Link</button>
+      </div>
+      <p id="copy-status" class="copy-status"></p>
+    </div>
+  </div>
+
+  <canvas id="scene"></canvas>
+  <script src="script.js"></script>
+</body>
+</html>

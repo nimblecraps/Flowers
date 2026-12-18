@@ -1,0 +1,562 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  user-select: none;
+}
+
+input,
+textarea {
+  user-select: text;
+}
+
+body {
+  overflow: hidden;
+  background: #04020a;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color: #f5f0ff;
+}
+
+canvas {
+  display: block;
+  width: 100vw;
+  height: 100vh;
+  cursor: crosshair;
+}
+
+/* Top-Right Buttons */
+#top-actions {
+  position: fixed;
+  top: 18px;
+  right: 18px;
+  z-index: 25;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.pill-btn,
+.icon-btn {
+  border: 1px solid rgba(216, 180, 254, 0.28);
+  background: rgba(20, 10, 38, 0.68);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: #f5f0ff;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+}
+
+.pill-btn {
+  padding: 8px 15px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+.icon-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  font-size: 15px;
+  display: grid;
+  place-items: center;
+}
+
+.pill-btn:hover,
+.icon-btn:hover {
+  background: rgba(59, 28, 107, 0.82);
+  border-color: rgba(233, 213, 255, 0.55);
+  transform: translateY(-1px);
+}
+
+/* Opening Bud Overlay */
+#intro-overlay {
+  position: fixed;
+  bottom: 12%;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 20;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+#intro-overlay.hidden {
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 16px);
+}
+
+.subtitle {
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(233, 213, 255, 0.82);
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.85);
+}
+
+#bloom-trigger {
+  padding: 12px 28px;
+  border-radius: 999px;
+  border: 1px solid rgba(233, 213, 255, 0.55);
+  background: linear-gradient(135deg, rgba(126, 34, 206, 0.78), rgba(168, 85, 247, 0.55));
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  box-shadow: 0 0 28px rgba(168, 85, 247, 0.45);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+#bloom-trigger:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 40px rgba(192, 132, 252, 0.75);
+}
+
+/* Envelope-Style Gift Letter */
+#gift-card {
+  position: fixed;
+  left: 50%;
+  bottom: 84px;
+  transform: translateX(-50%);
+  width: min(390px, 90vw);
+  max-width: none;
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  z-index: 15;
+}
+
+#gift-card.hidden {
+  opacity: 0;
+  pointer-events: none;
+  visibility: hidden;
+  transform: translate(-50%, 20px);
+}
+
+.envelope {
+  position: relative;
+  width: 100%;
+  height: 152px;
+  perspective: 900px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.env-back {
+  position: absolute;
+  inset: 0;
+  border-radius: 8px;
+  background: linear-gradient(180deg, #dfc8b6 0%, #ead6c6 100%);
+  box-shadow:
+    0 18px 40px rgba(0, 0, 0, 0.56),
+    inset 0 2px 6px rgba(84, 34, 46, 0.16);
+  z-index: 1;
+}
+
+/* Folded pocket panels */
+.env-pocket-left,
+.env-pocket-right,
+.env-pocket-bottom {
+  position: absolute;
+  inset: 0;
+  border-radius: 8px;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.env-pocket-left {
+  background: linear-gradient(135deg, #f6e7db 0%, #ebd5c5 100%);
+  clip-path: polygon(0 0, 52% 52%, 0 100%);
+}
+
+.env-pocket-right {
+  background: linear-gradient(225deg, #f6e7db 0%, #e9d2c1 100%);
+  clip-path: polygon(100% 0, 48% 52%, 100% 100%);
+}
+
+.env-pocket-bottom {
+  background: linear-gradient(0deg, #fff6ee 0%, #f4e4d6 100%);
+  clip-path: polygon(0 100%, 50% 42%, 100% 100%);
+}
+
+/* Top triangular flap */
+.env-flap-wrap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 55%;
+  transform-origin: top center;
+  transform-style: preserve-3d;
+  transition: transform 0.52s cubic-bezier(0.4, 0, 0.2, 1), z-index 0s linear 0.24s;
+  filter: drop-shadow(0 3px 5px rgba(58, 14, 26, 0.24));
+  z-index: 5;
+  pointer-events: none;
+}
+
+.env-flap {
+  width: 100%;
+  height: 100%;
+  border-radius: 8px 8px 0 0;
+  background: linear-gradient(180deg, #f1dfd0 0%, #fff7ef 100%);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+
+#gift-card.open .env-flap-wrap {
+  transform: rotateX(180deg);
+  z-index: 0;
+  filter: drop-shadow(0 -2px 5px rgba(0, 0, 0, 0.28));
+  transition: transform 0.52s cubic-bezier(0.4, 0, 0.2, 1), z-index 0s linear 0.2s;
+}
+
+#gift-card.open .env-flap {
+  background: linear-gradient(180deg, #e3cbb9 0%, #f2e1d4 100%);
+}
+
+/* Wax heart seal */
+.env-seal {
+  position: absolute;
+  top: 55%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #e11d48 0%, #9f1239 65%, #5c0922 100%);
+  color: #ffe4e6;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow:
+    0 4px 10px rgba(72, 10, 28, 0.48),
+    inset 0 1px 2px rgba(255, 255, 255, 0.3);
+  z-index: 6;
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.3s ease;
+}
+
+#gift-card:not(.open) .envelope:hover .env-seal {
+  transform: translate(-50%, -50%) scale(1.08);
+}
+
+#gift-card.open .env-seal {
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.35);
+}
+
+/* Label on the front of the closed envelope */
+.env-front-label {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 9px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  z-index: 4;
+  pointer-events: none;
+  transition: opacity 0.22s ease;
+}
+
+.env-to {
+  font-family: "Dancing Script", "Segoe Script", "Brush Script MT", cursive;
+  font-style: normal;
+  font-size: 1.18rem;
+  font-weight: 600;
+  color: #5c192e;
+  line-height: 1.15;
+  max-width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.env-hint {
+  font-size: 0.62rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(110, 40, 62, 0.72);
+}
+
+#gift-card.open .env-front-label {
+  opacity: 0;
+}
+
+/* Inner stationery letter that slides out */
+.env-letter {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 14px;
+  min-height: 142px;
+  max-height: min(290px, 46vh);
+  overflow-y: auto;
+  padding: 20px 22px 16px;
+  border-radius: 6px;
+  background: linear-gradient(160deg, #fffcf7 0%, #f9ede2 100%);
+  border: 1px solid rgba(190, 132, 146, 0.45);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.36);
+  opacity: 0;
+  transform: translateY(14px) scale(0.95);
+  pointer-events: none;
+  user-select: text;
+  cursor: default;
+  z-index: 2;
+  transition:
+    transform 0.32s ease,
+    opacity 0.2s ease,
+    z-index 0s linear 0.32s;
+}
+
+#gift-card.open .env-letter {
+  opacity: 1;
+  transform: translateY(-28px) scale(1);
+  pointer-events: auto;
+  z-index: 6;
+  transition:
+    transform 0.54s cubic-bezier(0.22, 1, 0.36, 1) 0.16s,
+    opacity 0.28s ease 0.16s,
+    z-index 0s linear 0.16s;
+}
+
+.env-close {
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 1px solid rgba(136, 19, 55, 0.22);
+  background: rgba(255, 250, 244, 0.85);
+  color: #6b2139;
+  font-size: 0.78rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s ease;
+}
+
+.env-close:hover {
+  background: rgba(225, 29, 72, 0.14);
+}
+
+/* Cursive dark ink text inside the cream letter */
+#gift-card .card-header {
+  font-family: "Dancing Script", "Segoe Script", "Brush Script MT", cursive;
+  font-style: normal;
+  font-size: 1.65rem;
+  font-weight: 700;
+  color: #6e1633;
+  text-align: center;
+  margin: 0 0 6px;
+  padding: 0 22px;
+  letter-spacing: 0.01em;
+}
+
+#gift-card .card-body {
+  font-family: "Dancing Script", "Segoe Script", "Brush Script MT", cursive;
+  font-style: normal;
+  font-size: 1.18rem;
+  font-weight: 500;
+  line-height: 1.48;
+  color: #3f1d27;
+  text-align: center;
+  margin: 0 0 10px;
+}
+
+#gift-card .card-footer {
+  font-family: "Dancing Script", "Segoe Script", "Brush Script MT", cursive;
+  font-style: normal;
+  font-size: 1.32rem;
+  font-weight: 600;
+  color: #881337;
+  text-align: right;
+  margin: 0;
+}
+
+/* Compact Bottom Controls */
+#controls {
+  position: fixed;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 15;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 8px 16px;
+  border-radius: 14px;
+  border: 1px solid rgba(216, 180, 254, 0.18);
+  background: rgba(14, 7, 28, 0.78);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  max-width: 94vw;
+}
+
+#controls.hidden {
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 16px);
+}
+
+.control-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 10px;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: rgba(233, 213, 255, 0.72);
+}
+
+select,
+.action-btn {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(216, 180, 254, 0.24);
+  color: #fff;
+  padding: 5px 10px;
+  border-radius: 9px;
+  font-size: 12px;
+  cursor: pointer;
+  outline: none;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+select:hover,
+.action-btn:hover {
+  background: rgba(168, 85, 247, 0.28);
+  border-color: rgba(233, 213, 255, 0.5);
+}
+
+select option {
+  background: #140a26;
+  color: #fff;
+}
+
+input[type="range"] {
+  width: 78px;
+  accent-color: #c084fc;
+  cursor: pointer;
+}
+
+/* Customize Modal */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  background: rgba(5, 2, 12, 0.76);
+  backdrop-filter: blur(8px);
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  transition: opacity 0.25s ease;
+}
+
+.modal-backdrop.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.modal-box {
+  width: 100%;
+  max-width: 410px;
+  padding: 22px 24px;
+  border-radius: 20px;
+  border: 1px solid rgba(216, 180, 254, 0.28);
+  background: #130924;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.modal-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 4px;
+}
+
+.modal-top h2 {
+  font-size: 17px;
+  font-weight: 600;
+  color: #f3e8ff;
+}
+
+.close-btn {
+  background: none;
+  border: none;
+  color: rgba(233, 213, 255, 0.7);
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.field-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: rgba(216, 180, 254, 0.8);
+  margin-top: 2px;
+}
+
+.modal-box input[type="text"],
+.modal-box textarea,
+.modal-box select {
+  width: 100%;
+  padding: 9px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(216, 180, 254, 0.24);
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff;
+  font-family: inherit;
+  font-size: 13px;
+  outline: none;
+}
+
+.modal-box input[type="text"]:focus,
+.modal-box textarea:focus {
+  border-color: #c084fc;
+}
+
+.modal-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.modal-actions .action-btn {
+  flex: 1;
+  padding: 9px 12px;
+  font-weight: 500;
+}
+
+.action-btn.primary {
+  background: linear-gradient(135deg, #7e22ce, #a855f7);
+  border-color: rgba(233, 213, 255, 0.45);
+}
+
+.copy-status {
+  font-size: 12px;
+  color: #86efac;
+  text-align: center;
+  min-height: 16px;
+}
